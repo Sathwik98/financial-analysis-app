@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from core.merchants import extract_merchant
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -232,3 +234,29 @@ def kpi_metrics(df: pd.DataFrame) -> dict:
         "transaction_count": int(len(df)),
         "months_covered": int(df["Month"].nunique()),
     }
+
+
+def merchant_totals(
+    df: pd.DataFrame, category: str, month: str | None = None
+) -> pd.DataFrame:
+    """
+    Break a single expense category down by detected merchant.
+
+    Returns columns: Merchant, Total, Count — sorted by Total desc.
+    Restricted to expense rows (Amount < 0) of the given category.
+    """
+    filtered = _filter_month(df, month)
+    rows = filtered[(filtered["Amount"] < 0) & (filtered["Category"] == category)]
+
+    if rows.empty:
+        return pd.DataFrame(columns=["Merchant", "Total", "Count"])
+
+    work = rows.copy()
+    work["Merchant"] = work["Description"].apply(extract_merchant)
+    grp = (
+        work.groupby("Merchant")
+        .agg(Total=("Amount", lambda s: float(s.abs().sum())), Count=("Amount", "count"))
+        .reset_index()
+    )
+    grp["Count"] = grp["Count"].astype(int)
+    return grp.sort_values("Total", ascending=False).reset_index(drop=True)
