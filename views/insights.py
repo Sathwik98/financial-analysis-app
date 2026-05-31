@@ -92,6 +92,19 @@ def _category_breakdown(df, currency):
                              "% of Total", format="%.1f%%", min_value=0.0, max_value=max_pct),
                      })
 
+    # Reconciliation: the breakdown excludes Income/Transfers, so make the
+    # gap between categorised spend and total debits explicit (never hide it).
+    month_df = df if month_filter is None else df[df["Month"] == month_filter]
+    total_debit = float(month_df.loc[month_df["Amount"] < 0, "Amount"].abs().sum())
+    categorised = float(expense_df["Total"].sum())
+    excluded = total_debit - categorised
+    recon = (f"Categorised **{currency}{categorised:,.0f}** of "
+             f"**{currency}{total_debit:,.0f}** total debits")
+    if excluded > 0.5:
+        recon += (f" — **{currency}{excluded:,.0f}** in transfers/income "
+                  f"is excluded from the breakdown")
+    st.caption(recon)
+
     st.markdown("##### 🔎 Merchant breakdown by category")
     st.caption("Expand a category to see spend grouped by detected merchant.")
     for _, row in expense_df.iterrows():
