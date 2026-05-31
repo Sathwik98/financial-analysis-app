@@ -16,7 +16,7 @@ _NOISE = {
     "BILLPAY", "TRANSFER", "PAID", "VIA",
 }
 
-_SPLIT_RE = re.compile(r"[\/\-\|:;,*#]+|\s{2,}")
+_SPLIT_RE = re.compile(r"[/|:;,*#\-]+")
 _HAS_DIGIT_RE = re.compile(r"\d")
 
 
@@ -35,8 +35,8 @@ def extract_merchant(description: str) -> str:
     Parse a clean, human-readable merchant name out of a transaction narration.
 
     Strips payment-rail keywords (UPI/POS/NEFT/...), reference numbers, and
-    date/amount-like tokens, then returns the first 1-2 surviving alphabetic
-    tokens Title-Cased. Returns "Unknown" if nothing meaningful remains.
+    date/amount-like tokens, then returns the first 1-2 surviving tokens
+    Title-Cased. Returns "Unknown" if nothing meaningful remains.
     """
     if description is None:
         return "Unknown"
@@ -45,7 +45,7 @@ def extract_merchant(description: str) -> str:
     if not text:
         return "Unknown"
 
-    # Split on rail delimiters AND whitespace into individual tokens.
+    # Split on rail delimiters; the .split() below handles all whitespace.
     parts: list[str] = []
     for chunk in _SPLIT_RE.split(text):
         parts.extend(chunk.split())
