@@ -1,0 +1,15 @@
+[project]
+name = "personal-finance-app"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.35.0",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.2",
+    "xlrd>=2.0.1",
+    "plotly>=5.22.0",
+    "xlsxwriter>=3.2.0",
+]
+
+[tool.uv]
+dev-dependencies = ["pytest>=8.2.0"]

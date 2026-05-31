@@ -1,0 +1,23 @@
+[
+  {
+    "keyword": "HEALTH",
+    "category": "Medical / Health",
+    "match_type": "contains",
+    "priority": 50,
+    "source": "user"
+  },
+  {
+    "keyword": "SWIGGY INSTAMART",
+    "category": "Groceries",
+    "match_type": "contains",
+    "priority": 1,
+    "source": "user"
+  },
+  {
+    "keyword": "ZEPTO",
+    "category": "Groceries",
+    "match_type": "contains",
+    "priority": 1,
+    "source": "user"
+  }
+]
