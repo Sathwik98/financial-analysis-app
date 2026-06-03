@@ -96,3 +96,5 @@ Any CSV or Excel export that has columns for date, transaction description, debi
 - Description: `Narration`, `Particulars`, `Narrative`, `Details`, `Memo`, `Remarks`
 - Debit: `Withdrawal`, `Debit Amount`, `DR Amount`, `Out`, `Payment`
 - Credit: `Deposit`, `Credit Amount`, `CR Amount`, `In`, `Receipt`
+## Example sheet
+https://docs.google.com/spreadsheets/d/1GOj450pdYlPZnfpcdGMrc5L61wWOyWH9_xTNL1HDNvM/edit?gid=1410867265#gid=1410867265
