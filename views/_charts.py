@@ -1,4 +1,4 @@
-"""Shared helpers to keep Plotly figures consistent with the dark UI."""
+"""Shared helpers to keep Plotly figures consistent with the dark theme."""
 
 from __future__ import annotations
 
@@ -13,6 +13,6 @@ DARK_LAYOUT = dict(
 
 
 def style_dark(fig: go.Figure, **layout_overrides) -> go.Figure:
-    """Apply the shared dark layout (transparent bg) to a Plotly figure."""
+    """Apply dark layout (transparent bg) to a Plotly figure."""
     fig.update_layout(**DARK_LAYOUT, **layout_overrides)
     return fig

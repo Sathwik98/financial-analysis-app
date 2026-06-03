@@ -2,5 +2,6 @@
     "daily_threshold": 2000.0,
     "currency_symbol": "₹",
     "transaction_threshold": 5000.0,
-    "near_limit_pct": 80
+    "near_limit_pct": 80,
+    "theme": "dark"
 }

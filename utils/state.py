@@ -22,6 +22,8 @@ def init_session_state() -> None:
     for key in SESSION_KEYS:
         if key not in st.session_state:
             st.session_state[key] = None
+    if "nav" not in st.session_state:
+        st.session_state["nav"] = "📂 Upload"
 
 
 def has_data() -> bool:
